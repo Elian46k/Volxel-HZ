@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bdml0dibf3ykh"]
+
+[ext_resource type="Script" uid="uid://diy1sicfwgasf" path="res://xr_test.gd" id="1_c75fo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rp56p"]
+albedo_color = Color(0.3, 0.32, 0.35, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_psfsg"]
+size = Vector2(6, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_achac"]
+albedo_color = Color(0.95, 0.45, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l6aur"]
+size = Vector3(0.4, 0.4, 0.4)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n1s0t"]
+sky_top_color = Color(0.38, 0.45, 0.55, 1)
+sky_horizon_color = Color(0.65, 0.67, 0.7, 1)
+ground_bottom_color = Color(0.2, 0.17, 0.13, 1)
+ground_horizon_color = Color(0.65, 0.67, 0.7, 1)
+
+[sub_resource type="Sky" id="Sky_6l10h"]
+sky_material = SubResource("ProceduralSkyMaterial_n1s0t")
+
+[sub_resource type="Environment" id="Environment_scm5r"]
+background_mode = 2
+sky = SubResource("Sky_6l10h")
+ambient_light_source = 3
+
+[node name="XRTest" type="Node3D" unique_id=191207944]
+script = ExtResource("1_c75fo")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1331013492]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=2087305683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="LeftHand" type="XRController3D" parent="XROrigin3D" unique_id=1764485083]
+tracker = &"left_hand"
+
+[node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=1260955260]
+tracker = &"right_hand"
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=588842999]
+material_override = SubResource("StandardMaterial3D_rp56p")
+mesh = SubResource("PlaneMesh_psfsg")
+
+[node name="Cube" type="MeshInstance3D" parent="." unique_id=1674355162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -1.5)
+material_override = SubResource("StandardMaterial3D_achac")
+mesh = SubResource("BoxMesh_l6aur")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1574874826]
+transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=501318775]
+environment = SubResource("Environment_scm5r")
