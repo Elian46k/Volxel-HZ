@@ -1,18 +1,15 @@
 [gd_scene format=3 uid="uid://bdml0dibf3ykh"]
 
 [ext_resource type="Script" uid="uid://diy1sicfwgasf" path="res://xr_test.gd" id="1_c75fo"]
+[ext_resource type="PackedScene" uid="uid://ck634rs216tfq" path="res://models/cat/cat.fbx" id="2_psfsg"]
+[ext_resource type="Texture2D" uid="uid://cu4u0e8s24wg0" path="res://models/cat/dingus_whiskers.tga.png" id="3_achac"]
+[ext_resource type="PackedScene" uid="uid://fat57rq0qhgo" path="res://models/anime_waifu/SelenPomuRosemi(Rigged).fbx" id="4_achac"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rp56p"]
 albedo_color = Color(0.3, 0.32, 0.35, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_psfsg"]
 size = Vector2(6, 6)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_achac"]
-albedo_color = Color(0.95, 0.45, 0.1, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_l6aur"]
-size = Vector3(0.4, 0.4, 0.4)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n1s0t"]
 sky_top_color = Color(0.38, 0.45, 0.55, 1)
@@ -28,13 +25,20 @@ background_mode = 2
 sky = SubResource("Sky_6l10h")
 ambient_light_source = 3
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6aur"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("3_achac")
+
 [node name="XRTest" type="Node3D" unique_id=191207944]
 script = ExtResource("1_c75fo")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1331013492]
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=2087305683]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9581817, 0.2861605, 0, -0.2861605, 0.9581817, 0, 0.33613604, 0.53261983)
+fov = 28.967878
+near = 0.256
 
 [node name="LeftHand" type="XRController3D" parent="XROrigin3D" unique_id=1764485083]
 tracker = &"left_hand"
@@ -46,13 +50,20 @@ tracker = &"right_hand"
 material_override = SubResource("StandardMaterial3D_rp56p")
 mesh = SubResource("PlaneMesh_psfsg")
 
-[node name="Cube" type="MeshInstance3D" parent="." unique_id=1674355162]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -1.5)
-material_override = SubResource("StandardMaterial3D_achac")
-mesh = SubResource("BoxMesh_l6aur")
-
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1574874826]
 transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 0, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=501318775]
 environment = SubResource("Environment_scm5r")
+
+[node name="Cat" parent="." unique_id=1746951033 instance=ExtResource("2_psfsg")]
+transform = Transform3D(0.012, 0, 0, 0, 0.012, 0, 0, 0, 0.012, 0, 0.009205, -1.5)
+
+[node name="dingus" parent="Cat" index="0" unique_id=330902994]
+transform = Transform3D(100.00001, 0, 0, 0, -1.192093e-05, 100.00001, 0, -100.00001, -1.192093e-05, 0, 0, 67.41615)
+surface_material_override/1 = SubResource("StandardMaterial3D_l6aur")
+
+[node name="AnimeWaifu" parent="." unique_id=970525186 instance=ExtResource("4_achac")]
+transform = Transform3D(0.161, 0, 0, 0, 0.161, 0, 0, 0, 0.161, -0.008, 0.0016, -0.2)
+
+[editable path="Cat"]
