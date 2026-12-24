@@ -36,8 +36,8 @@ script = ExtResource("1_c75fo")
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1331013492]
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=2087305683]
-transform = Transform3D(1, 0, 0, 0, 0.9581817, 0.2861605, 0, -0.2861605, 0.9581817, 0, 0.33613604, 0.53261983)
-fov = 28.967878
+transform = Transform3D(1, 0, 0, 0, 0.9987638, 0.049707934, 0, -0.049707934, 0.9987638, 0, 0.33613604, 1.012903)
+fov = 30.322374
 near = 0.256
 
 [node name="LeftHand" type="XRController3D" parent="XROrigin3D" unique_id=1764485083]
@@ -59,7 +59,7 @@ environment = SubResource("Environment_scm5r")
 [node name="Cat" parent="." unique_id=1746951033 instance=ExtResource("2_psfsg")]
 transform = Transform3D(0.012, 0, 0, 0, 0.012, 0, 0, 0, 0.012, 0, 0.009205, -1.5)
 
-[node name="dingus" parent="Cat" index="0" unique_id=330902994]
+[node name="dingus" parent="Cat" index="0" unique_id=1249109759]
 transform = Transform3D(100.00001, 0, 0, 0, -1.192093e-05, 100.00001, 0, -100.00001, -1.192093e-05, 0, 0, 67.41615)
 surface_material_override/1 = SubResource("StandardMaterial3D_l6aur")
 
