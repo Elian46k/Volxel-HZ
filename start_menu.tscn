@@ -1,0 +1,215 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://start_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://fat57rq0qhgo" path="res://models/anime_waifu/SelenPomuRosemi(Rigged).fbx" id="2_chars"]
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 1
+background_color = Color(0.09, 0.11, 0.16, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="Shader" id="Shader_bg"]
+code = "shader_type canvas_item;
+
+uniform vec4 top_color : source_color = vec4(0.82, 0.94, 1.0, 1.0);
+uniform vec4 bottom_color : source_color = vec4(0.24, 0.66, 0.93, 1.0);
+uniform vec2 size = vec2(1200.0, 800.0);
+uniform float radius = 60.0;
+
+void fragment() {
+	vec2 q = abs(UV * size - size * 0.5) - size * 0.5 + radius;
+	float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
+	vec4 color = mix(top_color, bottom_color, UV.y);
+	color.a *= 1.0 - smoothstep(-1.0, 1.0, d);
+	COLOR = color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = SubResource("Shader_bg")
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_normal"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.16, 0.52, 0.8, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+shadow_color = Color(0, 0.15, 0.3, 0.25)
+shadow_size = 10
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
+bg_color = Color(1, 0.93, 0.62, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.95, 0.6, 0.1, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+shadow_color = Color(0, 0.15, 0.3, 0.35)
+shadow_size = 18
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pressed"]
+bg_color = Color(0.05, 0.36, 0.64, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.02, 0.22, 0.42, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_focus"]
+
+[sub_resource type="Theme" id="Theme_menu"]
+Button/colors/font_color = Color(0.04, 0.25, 0.44, 1)
+Button/colors/font_focus_color = Color(0.04, 0.25, 0.44, 1)
+Button/colors/font_hover_color = Color(0.35, 0.18, 0, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 68
+Button/styles/focus = SubResource("StyleBox_focus")
+Button/styles/hover = SubResource("StyleBox_hover")
+Button/styles/hover_pressed = SubResource("StyleBox_pressed")
+Button/styles/normal = SubResource("StyleBox_normal")
+Button/styles/pressed = SubResource("StyleBox_pressed")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_panel"]
+viewport_path = NodePath("Panel/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="Material_screen"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_panel")
+texture_filter = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_screen"]
+size = Vector2(1.2, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Material_ray"]
+shading_mode = 0
+albedo_color = Color(0.55, 0.85, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ray"]
+material = SubResource("Material_ray")
+size = Vector3(0.003, 0.003, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_dot"]
+material = SubResource("Material_ray")
+radius = 0.008
+height = 0.016
+
+[node name="StartMenu" type="Node3D"]
+script = ExtResource("1_menu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_menu")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.286788, 0.409576, 0, 0.819152, 0.573576, -0.5, -0.496732, 0.709406, 0, 0, 0)
+light_energy = 0.7
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+fov = 50.0
+
+[node name="LeftHand" type="XRController3D" parent="XROrigin3D"]
+visible = false
+tracker = &"left_hand"
+pose = &"aim"
+
+[node name="Ray" type="MeshInstance3D" parent="XROrigin3D/LeftHand"]
+mesh = SubResource("BoxMesh_ray")
+
+[node name="Dot" type="MeshInstance3D" parent="XROrigin3D/LeftHand"]
+visible = false
+mesh = SubResource("SphereMesh_dot")
+
+[node name="RightHand" type="XRController3D" parent="XROrigin3D"]
+visible = false
+tracker = &"right_hand"
+pose = &"aim"
+
+[node name="Ray" type="MeshInstance3D" parent="XROrigin3D/RightHand"]
+mesh = SubResource("BoxMesh_ray")
+
+[node name="Dot" type="MeshInstance3D" parent="XROrigin3D/RightHand"]
+visible = false
+mesh = SubResource("SphereMesh_dot")
+
+[node name="Panel" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -1.5)
+
+[node name="SubViewport" type="SubViewport" parent="Panel"]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(1200, 800)
+render_target_update_mode = 4
+
+[node name="Root" type="Control" parent="Panel/SubViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = SubResource("Theme_menu")
+
+[node name="Background" type="ColorRect" parent="Panel/SubViewport/Root"]
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ScanButton" type="Button" parent="Panel/SubViewport/Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 90.0
+offset_top = 300.0
+offset_right = 570.0
+offset_bottom = 480.0
+text = "Escanear"
+
+[node name="ViewButton" type="Button" parent="Panel/SubViewport/Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 630.0
+offset_top = 300.0
+offset_right = 1110.0
+offset_bottom = 480.0
+text = "Visualizar"
+
+[node name="Message" type="Label" parent="Panel/SubViewport/Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 502.0
+offset_right = 1200.0
+offset_bottom = 570.0
+theme_override_colors/font_color = Color(0.03, 0.2, 0.36, 1)
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+
+[node name="Screen" type="MeshInstance3D" parent="Panel"]
+mesh = SubResource("QuadMesh_screen")
+surface_material_override/0 = SubResource("Material_screen")
+
+[node name="Characters" parent="Panel" instance=ExtResource("2_chars")]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.065, 0, -0.385, 0.07)
+
+[editable path="Panel/Characters"]
